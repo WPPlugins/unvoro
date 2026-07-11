@@ -1,0 +1,148 @@
+# Copyright (C) 2026 Unvoro
+# This file is distributed under the same license as the Unvoro plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Unvoro 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/unvoro\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-05 16:44+0000\n"
+"PO-Revision-Date: 2026-07-05 16:44+0000\n"
+"X-Generator: unvoro-make-pot 1.0\n"
+"X-Domain: unvoro\n"
+
+#: includes/class-unvoro-admin.php:32 includes/class-unvoro-admin.php:33 includes/class-unvoro-admin.php:119
+msgid "Unvoro"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:73 includes/class-unvoro-admin.php:85
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:122
+msgid "A new API key was generated. Update it in Unvoro."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:124
+msgid "The API key was revoked. This site is now disconnected from Unvoro."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:127
+msgid "Connect this site to Unvoro"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:128
+msgid "In Unvoro, add a WordPress site with the endpoint and API key below."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:132
+msgid "REST endpoint"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:138
+msgid "API key"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:141
+msgid "No key yet — generate one below."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:144
+msgid "Treat this like a password. Anyone with it can publish posts to this site."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:150
+msgid "Generate API key"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:150
+msgid "Regenerate key"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:154
+msgid "Revoke the key and disconnect this site from Unvoro?"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:157
+msgid "Revoke key"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:164
+msgid "Publishing defaults"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:169
+msgid "Default status"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:172
+msgid "Publish (live)"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:173
+msgid "Draft (review first)"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:175
+msgid "Used when Unvoro does not specify a status for a post."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:179
+msgid "Default author"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:186
+msgid "First administrator"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:195
+msgid "Default category"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:202
+msgid "Uncategorized"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:209
+msgid "Used when Unvoro does not specify a category."
+msgstr ""
+
+#: includes/class-unvoro-admin.php:213
+msgid "SEO tags in <head>"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:216
+msgid "Auto — only when no SEO plugin is active"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:217
+msgid "Always render"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:218
+msgid "Never render"
+msgstr ""
+
+#: includes/class-unvoro-admin.php:220
+msgid "With Yoast, Rank Math or SEOPress active, Unvoro writes into their fields instead — leave this on Auto to avoid duplicate tags."
+msgstr ""
+
+#: includes/class-unvoro-auth.php:92
+msgid "This site has no Unvoro API key. Generate one under Settings → Unvoro."
+msgstr ""
+
+#: includes/class-unvoro-auth.php:101
+msgid "Invalid or missing Unvoro API key."
+msgstr ""
+
+#: includes/class-unvoro-publisher.php:45
+msgid "entry_id, title and content are required."
+msgstr ""
+
+#: includes/class-unvoro-rest.php:80
+msgid "Stable Unvoro identifier for idempotent re-publish."
+msgstr ""
+
