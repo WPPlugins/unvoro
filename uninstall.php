@@ -14,12 +14,16 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 // Options.
 delete_option( 'unvoro_api_key' );
 delete_option( 'unvoro_settings' );
+delete_option( 'unvoro_redirects' );
+delete_option( 'unvoro_head_fixes' );
+delete_option( 'unvoro_indexnow_key' );
 
 // Post meta created by the plugin.
 $unvoro_meta_keys = array(
 	'_unvoro_entry_id',
 	'_unvoro_featured_src',
 	'_unvoro_seo_jsonld',
+	'_unvoro_schema_jsonld',
 	'_unvoro_seo_title',
 	'_unvoro_seo_metadesc',
 	'_unvoro_seo_canonical',

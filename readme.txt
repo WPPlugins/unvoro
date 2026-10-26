@@ -4,7 +4,7 @@ Tags: seo, publishing, ai, blog, rest api
 Requires at least: 5.6
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,10 +54,32 @@ The API key and your publishing defaults (as site options), plus per-post SEO me
 
 == Changelog ==
 
+= 1.3.0 =
+* Per-page structured data (breadcrumbs, BlogPosting, Product, FAQ) can now be added from Unvoro's on-page suggestions. It is printed alongside your SEO plugin's own schema, and only for types the page is missing.
+
+= 1.2.0 =
+* Per-page Open Graph title, description and share image can now be updated from Unvoro's on-page suggestions (written into Yoast, Rank Math or SEOPress when active).
+* Without an SEO plugin, a share image set from Unvoro is used for og:image / twitter:image ahead of the featured image.
+
+= 1.1.0 =
+* One-click technical SEO fixes from Unvoro: SEO titles and meta descriptions (written into Yoast, Rank Math or SEOPress when active), noindex, image alt text, redirects, and site-wide Open Graph / Twitter / viewport / schema / canonical tags.
+* Every fix is compare-and-set: an edit made in wp-admin since Unvoro planned the fix is never overwritten, and every fix can be reverted from Unvoro.
+* SEO tags Unvoro stores now render on any page type, not only posts.
+* After a fix, changed pages are submitted to IndexNow (Bing, Yandex and others) so search engines re-crawl them sooner.
+
 = 1.0.0 =
 * Initial release: authenticated publish endpoint, idempotent create/update, SEO metadata + JSON-LD delivery, featured-image sideload, and SEO-plugin field mapping.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds one-click per-page structured data. Update, then use "Test connection" in Unvoro to enable it.
+
+= 1.2.0 =
+Adds one-click share (Open Graph) fields. Update, then use "Test connection" in Unvoro to enable them.
+
+= 1.1.0 =
+Adds one-click technical SEO fixes. Update, then use "Test connection" in Unvoro to enable them.
 
 = 1.0.0 =
 Initial release.

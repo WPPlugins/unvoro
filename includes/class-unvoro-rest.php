@@ -123,7 +123,12 @@ class Unvoro_Rest {
 				'version'    => UNVORO_VERSION,
 				'wp_version' => get_bloginfo( 'version' ),
 				'site_url'   => home_url(),
-				'seo_plugin' => Unvoro_Seo::active_seo_plugin(),
+				'seo_plugin'   => Unvoro_Seo::active_seo_plugin(),
+				'capabilities' => Unvoro_Fixes::capabilities(),
+				'front_page'   => array(
+					'type'    => 'page' === get_option( 'show_on_front' ) ? 'page' : 'posts',
+					'page_id' => (int) get_option( 'page_on_front' ),
+				),
 			),
 			200
 		);

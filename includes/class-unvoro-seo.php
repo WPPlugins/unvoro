@@ -22,8 +22,28 @@ class Unvoro_Seo {
 
 	const JSONLD_META = '_unvoro_seo_jsonld';
 
+	/** Per-page JSON-LD from Unvoro's on-page suggestions (1.3) — kept apart from the publisher's. */
+	const SCHEMA_META = '_unvoro_schema_jsonld';
+
 	public function __construct() {
 		add_action( 'wp_head', array( $this, 'render' ), 1 );
+		add_filter( 'pre_get_document_title', array( $this, 'document_title' ), 20 );
+	}
+
+	/**
+	 * Use a stored SEO title (set by Unvoro, e.g. a one-click fix) as the page's
+	 * <title> — only when no SEO plugin is active; with one, the title lives in
+	 * that plugin's own field and it renders it.
+	 *
+	 * @param string $title Title so far.
+	 * @return string
+	 */
+	public function document_title( $title ) {
+		if ( '' !== self::active_seo_plugin() || ! is_singular() ) {
+			return $title;
+		}
+		$stored = get_post_meta( get_queried_object_id(), '_unvoro_seo_title', true );
+		return is_string( $stored ) && '' !== $stored ? $stored : $title;
 	}
 
 	/**
@@ -189,7 +209,10 @@ class Unvoro_Seo {
 	 * Output meta tags + JSON-LD for an Unvoro-managed singular post.
 	 */
 	public function render() {
-		if ( ! is_singular( 'post' ) ) {
+		// Any singular page, not only posts: one-click fixes also write SEO
+		// fields onto pages and products. Only stored `_unvoro_seo_*` values are
+		// output, so pages Unvoro never touched are unaffected.
+		if ( ! is_singular() ) {
 			return;
 		}
 		$post_id = get_queried_object_id();
@@ -199,6 +222,25 @@ class Unvoro_Seo {
 
 		$this->render_head_meta( $post_id );
 		$this->render_jsonld( $post_id );
+		$this->render_page_schema( $post_id );
+	}
+
+	/**
+	 * Output the page's suggested structured data. Unvoro only suggests types the
+	 * page is missing, so this renders alongside an SEO plugin's own graph.
+	 *
+	 * @param int $post_id Post.
+	 */
+	private function render_page_schema( $post_id ) {
+		$raw = get_post_meta( $post_id, self::SCHEMA_META, true );
+		$json = is_string( $raw ) && '' !== $raw ? json_decode( $raw, true ) : null;
+		if ( ! is_array( $json ) || empty( $json ) ) {
+			return;
+		}
+		$out = wp_json_encode( $json, JSON_HEX_TAG );
+		if ( false !== $out ) {
+			echo "\n" . '<script type="application/ld+json">' . $out . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON_HEX_TAG escapes < and >.
+		}
 	}
 
 	/**
@@ -258,7 +300,10 @@ class Unvoro_Seo {
 		// runs on the self-render path, so a SEO plugin's own image tags win when
 		// one is active. Full size — Unvoro's stock sideloads are ~1880px wide,
 		// comfortably over the 1200×630 social minimum.
-		$thumb = has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'full' ) : '';
+		$thumb = $get( 'og_image' );
+		if ( '' === $thumb ) {
+			$thumb = has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'full' ) : '';
+		}
 		if ( is_string( $thumb ) && '' !== $thumb ) {
 			$out[] = '<meta property="og:image" content="' . esc_url( $thumb ) . '" />';
 			$out[] = '<meta name="twitter:image" content="' . esc_url( $thumb ) . '" />';

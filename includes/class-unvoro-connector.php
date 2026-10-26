@@ -31,6 +31,9 @@ final class Unvoro_Connector {
 	/** @var Unvoro_Admin */
 	public $admin;
 
+	/** @var Unvoro_Fixes */
+	public $fixes;
+
 	/**
 	 * Singleton accessor.
 	 *
@@ -50,6 +53,7 @@ final class Unvoro_Connector {
 		$this->seo       = new Unvoro_Seo();
 		$this->publisher = new Unvoro_Publisher( $this->seo );
 		$this->rest      = new Unvoro_Rest( $this->publisher );
+		$this->fixes     = new Unvoro_Fixes();
 
 		if ( is_admin() ) {
 			$this->admin = new Unvoro_Admin();
