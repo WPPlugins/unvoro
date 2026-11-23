@@ -3,7 +3,7 @@
  * Plugin Name:       Unvoro
  * Plugin URI:        https://unvoro.com/wordpress
  * Description:        Publish AI-generated, SEO-optimized blog posts from Unvoro straight to WordPress — with meta description, Open Graph, Twitter cards, canonical, JSON-LD and featured image applied automatically.
- * Version:           1.3.0
+ * Version:           1.6.0
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            Unvoro
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UNVORO_VERSION', '1.3.0' );
+define( 'UNVORO_VERSION', '1.6.0' );
 define( 'UNVORO_FILE', __FILE__ );
 define( 'UNVORO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UNVORO_URL', plugin_dir_url( __FILE__ ) );
@@ -32,6 +32,10 @@ require_once UNVORO_DIR . 'includes/class-unvoro-seo.php';
 require_once UNVORO_DIR . 'includes/class-unvoro-publisher.php';
 require_once UNVORO_DIR . 'includes/class-unvoro-rest.php';
 require_once UNVORO_DIR . 'includes/class-unvoro-fixes.php';
+require_once UNVORO_DIR . 'includes/class-unvoro-recommendations.php';
+require_once UNVORO_DIR . 'includes/class-unvoro-native-lead.php';
+require_once UNVORO_DIR . 'includes/class-unvoro-landing.php';
+require_once UNVORO_DIR . 'includes/class-unvoro-theme-styles.php';
 require_once UNVORO_DIR . 'includes/class-unvoro-admin.php';
 require_once UNVORO_DIR . 'includes/class-unvoro-connector.php';
 

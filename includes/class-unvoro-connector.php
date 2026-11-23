@@ -34,6 +34,9 @@ final class Unvoro_Connector {
 	/** @var Unvoro_Fixes */
 	public $fixes;
 
+	/** @var Unvoro_Landing */
+	public $landing;
+
 	/**
 	 * Singleton accessor.
 	 *
@@ -54,6 +57,9 @@ final class Unvoro_Connector {
 		$this->publisher = new Unvoro_Publisher( $this->seo );
 		$this->rest      = new Unvoro_Rest( $this->publisher );
 		$this->fixes     = new Unvoro_Fixes();
+		new Unvoro_Recommendations();
+		$this->landing   = new Unvoro_Landing( $this->seo );
+		new Unvoro_Theme_Styles();
 
 		if ( is_admin() ) {
 			$this->admin = new Unvoro_Admin();

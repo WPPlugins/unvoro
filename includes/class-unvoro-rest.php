@@ -124,7 +124,7 @@ class Unvoro_Rest {
 				'wp_version' => get_bloginfo( 'version' ),
 				'site_url'   => home_url(),
 				'seo_plugin'   => Unvoro_Seo::active_seo_plugin(),
-				'capabilities' => Unvoro_Fixes::capabilities(),
+				'capabilities' => array_merge( Unvoro_Fixes::capabilities(), Unvoro_Recommendations::capabilities() ),
 				'front_page'   => array(
 					'type'    => 'page' === get_option( 'show_on_front' ) ? 'page' : 'posts',
 					'page_id' => (int) get_option( 'page_on_front' ),

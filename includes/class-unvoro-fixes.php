@@ -367,6 +367,8 @@ class Unvoro_Fixes {
 	}
 
 	public function handle_write( $request ) {
+        global $wpdb;
+        if ( ! Unvoro_Recommendations::atomic_storage_available() ) { return new WP_Error( 'unvoro_atomic_storage_required', 'Transactional storage is required for compare-and-set writes.', array( 'status' => 422 ) ); }
 		$items = $this->items( $request, 'items' );
 		if ( is_wp_error( $items ) ) {
 			return $items;
@@ -379,6 +381,12 @@ class Unvoro_Fixes {
 			$expected = isset( $item['expected_hash'] ) ? (string) $item['expected_hash'] : null;
 			$base     = array( 'post_id' => $post_id, 'field' => $field );
 
+            $lock_id = self::alt_attachment( $field ) ?: $post_id;
+            $wpdb->query( 'START TRANSACTION' );
+            try {
+                $wpdb->get_results( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE ID = %d FOR UPDATE", $lock_id ) );
+                $wpdb->get_results( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE post_id = %d FOR UPDATE", $lock_id ) );
+                wp_cache_delete( $lock_id, 'post_meta' );
 			$r = self::read_field( $post_id, $field );
 			if ( is_wp_error( $r ) ) {
 				$out[] = $base + array( 'status' => 'error', 'error' => $r->get_error_message() );
@@ -399,6 +407,8 @@ class Unvoro_Fixes {
 				'previous' => $r[0],
 				'hash'     => self::value_hash( is_wp_error( $after ) ? $value : $after[0] ),
 			);
+            $wpdb->query( 'COMMIT' );
+            } finally { $wpdb->query( 'ROLLBACK' ); wp_cache_delete( $lock_id, 'post_meta' ); }
 		}
 		return new WP_REST_Response( array( 'items' => $out ), 200 );
 	}
