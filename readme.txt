@@ -4,7 +4,7 @@ Tags: seo, publishing, ai, blog, rest api
 Requires at least: 5.6
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,9 @@ No. Authentication uses a dedicated API key you generate in Settings → Unvoro.
 The API key and your publishing defaults (as site options), plus per-post SEO metadata and a tracking id on the posts Unvoro publishes. All of it is removed when you delete the plugin.
 
 == Changelog ==
+
+= 1.6.1 =
+* Publish lead pages to nested public folders, including WordPress sites hosted in a subdirectory.
 
 = 1.6.0 =
 * Add scoped recommendation inventory, exact new-content plans, publication receipts and conflict-aware unpublication.

@@ -91,7 +91,9 @@ class Unvoro_Landing {
 					'base_path'  => array(
 						'type'              => 'string',
 						'required'          => true,
-						'sanitize_callback' => 'sanitize_title',
+						'validate_callback' => static function ( $value ) {
+							return is_string( $value ) && preg_match( '#^[a-z0-9]+(?:[-/][a-z0-9]+)*$#D', trim( $value, '/' ) );
+						},
 					),
 					'form_token' => array(
 						'type'     => 'string',
@@ -357,7 +359,7 @@ REGEX;
 		$title     = isset( $data['title'] ) ? sanitize_text_field( $data['title'] ) : '';
 		$content   = isset( $data['content'] ) ? (string) $data['content'] : '';
 		$slug      = isset( $data['slug'] ) ? sanitize_title( $data['slug'] ) : '';
-		$base_path = isset( $data['base_path'] ) ? sanitize_title( $data['base_path'] ) : '';
+		$base_path = isset( $data['base_path'] ) ? trim( $data['base_path'], '/' ) : '';
 		$token     = isset( $data['form_token'] ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $data['form_token'] ) : '';
 		$loader    = isset( $data['loader_url'] ) ? esc_url_raw( (string) $data['loader_url'], array( 'https' ) ) : '';
 
@@ -379,6 +381,15 @@ REGEX;
 			);
 		}
 
+		// WordPress page parents are relative to the public home URL.
+		$home_path = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		if ( '' !== $home_path ) {
+			if ( 0 !== strpos( $base_path . '/', $home_path . '/' ) ) {
+				return new WP_Error( 'unvoro_bad_folder', sprintf( __( 'Use a public folder under /%s/ for this WordPress site.', 'unvoro' ), $home_path ), array( 'status' => 400 ) );
+			}
+			$base_path = ltrim( substr( $base_path, strlen( $home_path ) ), '/' );
+		}
+
 		$existing = $this->find_existing( $data, $page_id );
 
 		// A new page must not take an address that belongs to other content.
@@ -395,9 +406,14 @@ REGEX;
 			}
 		}
 
-		$parent_id = $this->ensure_parent( $base_path );
-		if ( is_wp_error( $parent_id ) ) {
-			return $parent_id;
+		$parent_id = 0;
+		$parent_path = '';
+		foreach ( '' === $base_path ? array() : explode( '/', $base_path ) as $segment ) {
+			$parent_path = ltrim( $parent_path . '/' . $segment, '/' );
+			$parent_id = $this->ensure_parent( $parent_path, $segment, $parent_id );
+			if ( is_wp_error( $parent_id ) ) {
+				return $parent_id;
+			}
 		}
 
 		// Swap Unvoro's form placeholders for the shortcode BEFORE sanitising, so
@@ -483,10 +499,12 @@ REGEX;
 	 * did not create. A parent Unvoro creates is marked, and lists its landing
 	 * pages (see append_child_links) so it is not an empty page.
 	 *
-	 * @param string $base_path Sanitised single path segment.
+	 * @param string $base_path Full WordPress page path relative to home.
+	 * @param string $segment Leaf slug.
+	 * @param int $ancestor_id Parent of this folder.
 	 * @return int|WP_Error Parent page ID.
 	 */
-	private function ensure_parent( $base_path ) {
+	private function ensure_parent( $base_path, $segment, $ancestor_id ) {
 		$parent = get_page_by_path( $base_path, OBJECT, 'page' );
 		if ( $parent ) {
 			if ( 'trash' === $parent->post_status ) {
@@ -503,8 +521,9 @@ REGEX;
 		$parent_id = wp_insert_post(
 			array(
 				'post_type'    => 'page',
-				'post_title'   => ucwords( str_replace( '-', ' ', $base_path ) ),
-				'post_name'    => $base_path,
+				'post_title'   => ucwords( str_replace( '-', ' ', $segment ) ),
+				'post_name'    => $segment,
+				'post_parent'  => $ancestor_id,
 				'post_content' => '',
 				'post_status'  => 'publish',
 				'post_author'  => $this->resolve_author(),

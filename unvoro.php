@@ -3,7 +3,7 @@
  * Plugin Name:       Unvoro
  * Plugin URI:        https://unvoro.com/wordpress
  * Description:        Publish AI-generated, SEO-optimized blog posts from Unvoro straight to WordPress — with meta description, Open Graph, Twitter cards, canonical, JSON-LD and featured image applied automatically.
- * Version:           1.6.0
+ * Version:           1.6.1
  * Requires at least: 5.6
  * Requires PHP:      7.4
  * Author:            Unvoro
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UNVORO_VERSION', '1.6.0' );
+define( 'UNVORO_VERSION', '1.6.1' );
 define( 'UNVORO_FILE', __FILE__ );
 define( 'UNVORO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UNVORO_URL', plugin_dir_url( __FILE__ ) );
